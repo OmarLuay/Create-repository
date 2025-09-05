@@ -9,10 +9,10 @@ from typing import Dict, List, Optional
 
 # Configure Streamlit page
 st.set_page_config(
-    page_title="ClinicAI Dashboard",
+    page_title="ClinicAI - AI Receptionist Platform",
     page_icon="🏥",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
 # Airtable configuration
@@ -26,55 +26,221 @@ HEADERS = {
     "Content-Type": "application/json"
 }
 
-# Custom CSS for professional styling
+# Modern Professional CSS
 st.markdown("""
 <style>
-    .main-header {
+    /* Hide Streamlit branding */
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    header {visibility: hidden;}
+    
+    /* Global styling */
+    .main {
+        padding: 0 !important;
+    }
+    
+    /* Landing page hero section */
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 4rem 2rem;
+        color: white;
+        text-align: center;
+        margin: -1rem -1rem 2rem -1rem;
+    }
+    
+    .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .hero-subtitle {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+    }
+    
+    /* Feature cards */
+    .feature-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        text-align: center;
+        margin: 1rem 0;
+        border: 1px solid #e1e5e9;
+        transition: transform 0.3s ease;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+    
+    .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+    }
+    
+    /* Dashboard styling */
+    .dashboard-header {
         background: linear-gradient(90deg, #2563EB 0%, #059669 100%);
-        padding: 1rem;
-        border-radius: 10px;
+        padding: 2rem;
+        border-radius: 15px;
+        color: white;
         margin-bottom: 2rem;
         text-align: center;
-        color: white;
+    }
+    
+    .clinic-name {
         font-size: 2rem;
-        font-weight: bold;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    
+    .clinic-subtitle {
+        font-size: 1.1rem;
+        opacity: 0.9;
+    }
+    
+    /* Metric cards */
+    .metric-container {
+        display: flex;
+        gap: 1rem;
+        margin: 2rem 0;
     }
     
     .metric-card {
         background: white;
-        padding: 1.5rem;
-        border-radius: 10px;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        border-left: 4px solid #2563EB;
-        margin-bottom: 1rem;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        flex: 1;
+        text-align: center;
+        border-left: 5px solid #2563EB;
     }
     
-    .clinic-name {
+    .metric-value {
+        font-size: 3rem;
+        font-weight: 800;
         color: #2563EB;
-        font-size: 1.5rem;
-        font-weight: bold;
-        margin-bottom: 1rem;
+        margin-bottom: 0.5rem;
     }
     
-    .privacy-notice {
-        background: #F0FDF4;
-        border: 1px solid #22C55E;
-        border-radius: 8px;
-        padding: 1rem;
-        margin: 1rem 0;
-        color: #15803D;
+    .metric-label {
+        font-size: 1.1rem;
+        color: #64748b;
+        font-weight: 600;
     }
     
-    .stMetric {
+    /* Login form */
+    .login-container {
+        max-width: 400px;
+        margin: 3rem auto;
         background: white;
+        padding: 3rem;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    
+    .login-title {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 2rem;
+    }
+    
+    /* Admin panel */
+    .admin-header {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        padding: 2rem;
+        border-radius: 15px;
+        color: white;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+    
+    .admin-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        margin: 1rem 0;
+        border-left: 5px solid #f5576c;
+    }
+    
+    /* Navigation */
+    .nav-pills {
+        background: #f8fafc;
         padding: 1rem;
-        border-radius: 8px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        border-radius: 15px;
+        margin-bottom: 2rem;
+    }
+    
+    /* Tables */
+    .dataframe {
+        border: none !important;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    /* Buttons */
+    .stButton > button {
+        background: linear-gradient(90deg, #2563EB 0%, #059669 100%);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        padding: 0.75rem 2rem;
+        transition: all 0.3s ease;
+    }
+    
+    .stButton > button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    /* Privacy notice */
+    .privacy-notice {
+        background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        border-radius: 15px;
+        padding: 1.5rem;
+        margin: 2rem 0;
+        border-left: 5px solid #059669;
+    }
+    
+    /* Success messages */
+    .success-message {
+        background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        border-radius: 10px;
+        padding: 1rem;
+        border-left: 5px solid #28a745;
+        margin: 1rem 0;
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+        
+        .metric-container {
+            flex-direction: column;
+        }
+        
+        .feature-card {
+            margin: 0.5rem 0;
+        }
     }
 </style>
 """, unsafe_allow_html=True)
 
-# Authentication state
+# Session state initialization
+if 'page' not in st.session_state:
+    st.session_state.page = 'home'
 if 'authenticated' not in st.session_state:
     st.session_state.authenticated = False
 if 'user_clinic_id' not in st.session_state:
@@ -83,6 +249,8 @@ if 'user_clinic_name' not in st.session_state:
     st.session_state.user_clinic_name = None
 if 'user_role' not in st.session_state:
     st.session_state.user_role = None
+if 'user_email' not in st.session_state:
+    st.session_state.user_email = None
 
 def get_airtable_data(table_name: str, filter_formula: str = None) -> List[Dict]:
     """Fetch data from Airtable with optional filtering"""
@@ -101,6 +269,19 @@ def get_airtable_data(table_name: str, filter_formula: str = None) -> List[Dict]
         st.error(f"Error fetching data from {table_name}: {str(e)}")
         return []
 
+def create_airtable_record(table_name: str, fields: dict) -> bool:
+    """Create a new record in Airtable"""
+    url = f"{AIRTABLE_BASE_URL}/{table_name}"
+    data = {"records": [{"fields": fields}]}
+    
+    try:
+        response = requests.post(url, headers=HEADERS, json=data)
+        response.raise_for_status()
+        return True
+    except requests.exceptions.RequestException as e:
+        st.error(f"Error creating record: {str(e)}")
+        return False
+
 def authenticate_user(email: str, clinic_id: str) -> Optional[Dict]:
     """Authenticate user against Users table"""
     filter_formula = f"AND({{Email}} = '{email}', {{Clinic ID}} = '{clinic_id}')"
@@ -112,31 +293,136 @@ def authenticate_user(email: str, clinic_id: str) -> Optional[Dict]:
             return user_data
     return None
 
-def login_page():
-    """Display login form"""
-    st.markdown('<div class="main-header">🏥 ClinicAI Dashboard</div>', unsafe_allow_html=True)
-    
+def show_home_page():
+    """Display the landing/home page"""
+    # Hero section
     st.markdown("""
-    <div class="privacy-notice">
-        🔒 <strong>Privacy Notice:</strong> This dashboard follows Canadian healthcare privacy laws (PIPEDA/PHIPA). 
-        All data is encrypted and clinic-specific. No medical information is stored or displayed.
+    <div class="hero-section">
+        <div class="hero-title">🏥 ClinicAI</div>
+        <div class="hero-subtitle">AI-Powered Receptionist Platform for Canadian Medical Clinics</div>
+        <p style="font-size: 1.1rem; margin-top: 2rem;">
+            Revolutionize your clinic's phone system with our intelligent AI receptionist.<br/>
+            Book appointments, handle calls, and manage patient interactions 24/7.
+        </p>
     </div>
     """, unsafe_allow_html=True)
     
-    with st.form("login_form"):
-        st.subheader("🔐 Clinic Staff Login")
+    # Navigation buttons
+    col1, col2, col3 = st.columns([1, 2, 1])
+    with col2:
+        col_a, col_b = st.columns(2)
+        with col_a:
+            if st.button("🔐 Clinic Login", use_container_width=True):
+                st.session_state.page = 'login'
+                st.rerun()
+        with col_b:
+            if st.button("👑 Admin Portal", use_container_width=True):
+                st.session_state.page = 'admin_login'
+                st.rerun()
+    
+    # Features section
+    st.markdown("## 🚀 Why Choose ClinicAI?")
+    
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        st.markdown("""
+        <div class="feature-card">
+            <div class="feature-icon">📞</div>
+            <h3>AI Phone System</h3>
+            <p>Handle unlimited calls simultaneously with natural conversation AI that books appointments and answers questions.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col2:
+        st.markdown("""
+        <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>Smart Scheduling</h3>
+            <p>Automatic appointment booking with Cal.com integration. Real-time calendar management and SMS confirmations.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col3:
+        st.markdown("""
+        <div class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>Privacy Compliant</h3>
+            <p>PIPEDA/PHIPA compliant with minimal data collection. No medical information stored, just essential booking details.</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    # Pricing section
+    st.markdown("## 💰 Simple Pricing")
+    
+    col1, col2, col3 = st.columns([1, 2, 1])
+    with col2:
+        st.markdown("""
+        <div class="feature-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <div class="feature-icon">💎</div>
+            <h2>$500 CAD/month</h2>
+            <p style="margin: 1rem 0;">
+                ✅ Unlimited calls and appointments<br/>
+                ✅ Multi-language support<br/>
+                ✅ Real-time analytics dashboard<br/>
+                ✅ Cal.com & SMS integration<br/>
+                ✅ 24/7 AI receptionist<br/>
+                ✅ Canadian privacy compliance
+            </p>
+            <p><strong>One-time setup fee applies</strong></p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    # Privacy notice
+    st.markdown("""
+    <div class="privacy-notice">
+        <h4>🔒 Privacy & Compliance</h4>
+        <p>ClinicAI is designed specifically for Canadian healthcare providers. We follow PIPEDA and PHIPA regulations, 
+        collecting only essential appointment booking information. No medical history, symptoms, or health conditions 
+        are stored. Your clinic's data is completely isolated and secure.</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+def show_login_page():
+    """Display clinic login page"""
+    # Back button
+    if st.button("← Back to Home"):
+        st.session_state.page = 'home'
+        st.rerun()
+    
+    st.markdown("""
+    <div class="login-container">
+        <div class="login-title">🏥 Clinic Dashboard Login</div>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    with st.form("clinic_login_form"):
+        st.subheader("Access Your Clinic Dashboard")
         
-        col1, col2 = st.columns(2)
-        with col1:
-            email = st.text_input("Email Address", placeholder="staff@yourlinic.com")
-        with col2:
+        email = st.text_input("📧 Email Address", placeholder="staff@yourlinic.com")
+        
+        # Get available clinics from database
+        clinic_configs = get_airtable_data("Clinic Configurations")
+        clinic_options = {}
+        for config in clinic_configs:
+            fields = config['fields']
+            clinic_id = fields.get('Clinic ID')
+            clinic_name = fields.get('Clinic Name')
+            if clinic_id and clinic_name:
+                clinic_options[clinic_id] = clinic_name
+        
+        if not clinic_options:
             clinic_options = {
                 "dr-smith-family": "Dr. Smith Family Practice",
-                "downtown-medical": "Downtown Medical Center", 
+                "downtown-medical": "Downtown Medical Center",
                 "suburban-health": "Suburban Health Clinic"
             }
-            clinic_id = st.selectbox("Select Your Clinic", options=list(clinic_options.keys()), 
-                                   format_func=lambda x: clinic_options[x])
+        
+        clinic_id = st.selectbox(
+            "🏥 Select Your Clinic", 
+            options=list(clinic_options.keys()),
+            format_func=lambda x: clinic_options[x]
+        )
         
         submitted = st.form_submit_button("🚀 Access Dashboard", use_container_width=True)
         
@@ -148,95 +434,392 @@ def login_page():
                     st.session_state.user_clinic_id = clinic_id
                     st.session_state.user_clinic_name = user.get('Clinic Name')
                     st.session_state.user_role = user.get('Role', 'Staff')
-                    st.success(f"✅ Welcome to {user.get('Clinic Name')}!")
+                    st.session_state.user_email = email
+                    st.session_state.page = 'dashboard'
+                    
+                    st.markdown("""
+                    <div class="success-message">
+                        ✅ Login successful! Welcome to your clinic dashboard.
+                    </div>
+                    """, unsafe_allow_html=True)
+                    
                     st.rerun()
                 else:
                     st.error("❌ Invalid credentials or inactive account. Please contact your administrator.")
             else:
                 st.error("⚠️ Please enter both email and select your clinic.")
 
-def get_dashboard_metrics(clinic_id: str) -> Dict:
-    """Calculate key metrics for the dashboard"""
-    # Get today's date
-    today = datetime.now().date()
+def show_admin_login():
+    """Display admin login page"""
+    # Back button
+    if st.button("← Back to Home"):
+        st.session_state.page = 'home'
+        st.rerun()
     
-    # Fetch call logs for today
-    call_filter = f"AND({{Clinic ID}} = '{clinic_id}', IS_SAME({{Call Date}}, TODAY(), 'day'))"
-    todays_calls = get_airtable_data("Call Logs", call_filter)
+    st.markdown("""
+    <div class="admin-header">
+        <h1>👑 ClinicAI Admin Portal</h1>
+        <p>Manage clinics, users, and system configuration</p>
+    </div>
+    """, unsafe_allow_html=True)
     
-    # Fetch appointments for today
-    appt_filter = f"AND({{Clinic ID}} = '{clinic_id}', IS_SAME({{Created Date}}, TODAY(), 'day'))"
-    todays_appointments = get_airtable_data("Appointments", appt_filter)
-    
-    # Calculate metrics
-    total_calls = len(todays_calls)
-    total_appointments = len(todays_appointments)
-    success_rate = (total_appointments / max(total_calls, 1)) * 100
-    
-    # Count transfers
-    transfers = sum(1 for call in todays_calls 
-                   if call['fields'].get('Transfer Requested', False))
-    
-    return {
-        'total_calls': total_calls,
-        'total_appointments': total_appointments,
-        'success_rate': success_rate,
-        'transfers': transfers
-    }
+    with st.form("admin_login_form"):
+        st.subheader("🔐 Administrator Login")
+        
+        admin_email = st.text_input("📧 Admin Email", placeholder="admin@clinicai.com")
+        admin_password = st.text_input("🔑 Admin Password", type="password")
+        
+        submitted = st.form_submit_button("🚀 Access Admin Panel", use_container_width=True)
+        
+        if submitted:
+            # Simple admin authentication (you can enhance this)
+            if admin_email == "admin@clinicai.com" and admin_password == "ClinicAI2024!":
+                st.session_state.authenticated = True
+                st.session_state.user_role = 'Super Admin'
+                st.session_state.user_email = admin_email
+                st.session_state.page = 'admin_panel'
+                
+                st.success("✅ Admin login successful!")
+                st.rerun()
+            else:
+                st.error("❌ Invalid admin credentials.")
 
-def display_home_dashboard():
-    """Display the main dashboard with key metrics"""
-    st.markdown(f'<div class="clinic-name">🏥 {st.session_state.user_clinic_name}</div>', 
-                unsafe_allow_html=True)
+def show_admin_panel():
+    """Display admin management panel"""
+    st.markdown("""
+    <div class="admin-header">
+        <h1>👑 ClinicAI Admin Panel</h1>
+        <p>Welcome, Super Administrator</p>
+    </div>
+    """, unsafe_allow_html=True)
     
-    # Get metrics
-    metrics = get_dashboard_metrics(st.session_state.user_clinic_id)
+    # Logout button
+    if st.button("🚪 Logout", key="admin_logout"):
+        st.session_state.authenticated = False
+        st.session_state.page = 'home'
+        st.rerun()
     
-    # Display key metrics
+    # Admin navigation
+    admin_tab = st.selectbox(
+        "📋 Admin Functions",
+        ["📊 System Overview", "🏥 Manage Clinics", "👥 Manage Users", "📈 Analytics"]
+    )
+    
+    if admin_tab == "📊 System Overview":
+        show_system_overview()
+    elif admin_tab == "🏥 Manage Clinics":
+        show_clinic_management()
+    elif admin_tab == "👥 Manage Users":
+        show_user_management()
+    elif admin_tab == "📈 Analytics":
+        show_system_analytics()
+
+def show_system_overview():
+    """Show system overview for admin"""
+    st.subheader("📊 System Overview")
+    
+    # Get system stats
+    clinics = get_airtable_data("Clinic Configurations")
+    users = get_airtable_data("Users")
+    calls = get_airtable_data("Call Logs")
+    appointments = get_airtable_data("Appointments")
+    
+    # Display metrics
     col1, col2, col3, col4 = st.columns(4)
     
     with col1:
-        st.metric(
-            label="📞 Today's Calls",
-            value=metrics['total_calls'],
-            help="Total number of calls received today"
-        )
+        st.markdown("""
+        <div class="metric-card">
+            <div class="metric-value">{}</div>
+            <div class="metric-label">Active Clinics</div>
+        </div>
+        """.format(len(clinics)), unsafe_allow_html=True)
     
     with col2:
-        st.metric(
-            label="📅 Appointments Booked",
-            value=metrics['total_appointments'],
-            help="Appointments successfully booked today"
-        )
+        active_users = len([u for u in users if u['fields'].get('Status') == 'Active'])
+        st.markdown("""
+        <div class="metric-card">
+            <div class="metric-value">{}</div>
+            <div class="metric-label">Active Users</div>
+        </div>
+        """.format(active_users), unsafe_allow_html=True)
     
     with col3:
-        st.metric(
-            label="✅ Success Rate",
-            value=f"{metrics['success_rate']:.1f}%",
-            help="Percentage of calls that resulted in bookings"
-        )
+        today = datetime.now().date()
+        today_calls = len([c for c in calls if c['fields'].get('Call Date', '').startswith(str(today))])
+        st.markdown("""
+        <div class="metric-card">
+            <div class="metric-value">{}</div>
+            <div class="metric-label">Today's Calls</div>
+        </div>
+        """.format(today_calls), unsafe_allow_html=True)
     
     with col4:
-        st.metric(
-            label="🔄 Transfers",
-            value=metrics['transfers'],
-            help="Calls transferred to human staff"
-        )
+        today_appointments = len([a for a in appointments if a['fields'].get('Created Date', '').startswith(str(today))])
+        st.markdown("""
+        <div class="metric-card">
+            <div class="metric-value">{}</div>
+            <div class="metric-label">Today's Bookings</div>
+        </div>
+        """.format(today_appointments), unsafe_allow_html=True)
+
+def show_clinic_management():
+    """Show clinic management interface"""
+    st.subheader("🏥 Clinic Management")
+    
+    tab1, tab2 = st.tabs(["📋 View Clinics", "➕ Add New Clinic"])
+    
+    with tab1:
+        clinics = get_airtable_data("Clinic Configurations")
+        
+        if clinics:
+            clinic_data = []
+            for clinic in clinics:
+                fields = clinic['fields']
+                clinic_data.append({
+                    'Clinic ID': fields.get('Clinic ID', 'N/A'),
+                    'Clinic Name': fields.get('Clinic Name', 'N/A'),
+                    'Main Phone': fields.get('Main Phone Number', 'N/A'),
+                    'Status': fields.get('Setup Status', 'N/A'),
+                    'Monthly Fee': f"${fields.get('Monthly Subscription', 500)} CAD"
+                })
+            
+            df = pd.DataFrame(clinic_data)
+            st.dataframe(df, use_container_width=True, hide_index=True)
+        else:
+            st.info("No clinics found.")
+    
+    with tab2:
+        with st.form("add_clinic_form"):
+            st.subheader("➕ Add New Clinic")
+            
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                clinic_id = st.text_input("Clinic ID (unique)", placeholder="downtown-medical")
+                clinic_name = st.text_input("Clinic Name", placeholder="Downtown Medical Center")
+                main_phone = st.text_input("Main Phone Number", placeholder="+1-416-555-0123")
+                internal_phone = st.text_input("Internal Phone Number", placeholder="+1-416-555-0124")
+            
+            with col2:
+                business_hours = st.text_input("Business Hours", placeholder="Monday-Friday 9AM-5PM")
+                address = st.text_area("Address", placeholder="123 Main St, Toronto, ON")
+                monthly_fee = st.number_input("Monthly Subscription (CAD)", value=500.00)
+            
+            submitted = st.form_submit_button("🚀 Create Clinic", use_container_width=True)
+            
+            if submitted:
+                if clinic_id and clinic_name and main_phone and internal_phone:
+                    clinic_fields = {
+                        'Clinic ID': clinic_id,
+                        'Clinic Name': clinic_name,
+                        'Main Phone Number': main_phone,
+                        'Internal Phone Number': internal_phone,
+                        'Business Hours': business_hours,
+                        'Address': address,
+                        'Monthly Subscription': monthly_fee,
+                        'Setup Status': 'Setup In Progress',
+                        'Setup Date': datetime.now().strftime('%Y-%m-%d'),
+                        'Privacy Policy Acknowledged': True
+                    }
+                    
+                    if create_airtable_record("Clinic Configurations", clinic_fields):
+                        st.success(f"✅ Clinic '{clinic_name}' created successfully!")
+                        st.rerun()
+                    else:
+                        st.error("❌ Failed to create clinic. Please try again.")
+                else:
+                    st.error("⚠️ Please fill in all required fields.")
+
+def show_user_management():
+    """Show user management interface"""
+    st.subheader("👥 User Management")
+    
+    tab1, tab2 = st.tabs(["📋 View Users", "➕ Add New User"])
+    
+    with tab1:
+        users = get_airtable_data("Users")
+        
+        if users:
+            user_data = []
+            for user in users:
+                fields = user['fields']
+                user_data.append({
+                    'Email': fields.get('Email', 'N/A'),
+                    'Clinic Name': fields.get('Clinic Name', 'N/A'),
+                    'Role': fields.get('Role', 'N/A'),
+                    'Status': fields.get('Status', 'N/A')
+                })
+            
+            df = pd.DataFrame(user_data)
+            st.dataframe(df, use_container_width=True, hide_index=True)
+        else:
+            st.info("No users found.")
+    
+    with tab2:
+        with st.form("add_user_form"):
+            st.subheader("➕ Add New User")
+            
+            # Get clinic options
+            clinics = get_airtable_data("Clinic Configurations")
+            clinic_options = {}
+            for clinic in clinics:
+                fields = clinic['fields']
+                clinic_id = fields.get('Clinic ID')
+                clinic_name = fields.get('Clinic Name')
+                if clinic_id and clinic_name:
+                    clinic_options[clinic_id] = clinic_name
+            
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                user_email = st.text_input("Email Address", placeholder="staff@clinic.com")
+                user_clinic_id = st.selectbox(
+                    "Clinic", 
+                    options=list(clinic_options.keys()),
+                    format_func=lambda x: clinic_options.get(x, x)
+                )
+                user_role = st.selectbox("Role", ["Admin", "Staff", "Viewer"])
+            
+            with col2:
+                user_access = st.selectbox("Access Level", ["Full", "Read-only"])
+                user_status = st.selectbox("Status", ["Active", "Inactive", "Pending"])
+            
+            submitted = st.form_submit_button("🚀 Create User", use_container_width=True)
+            
+            if submitted:
+                if user_email and user_clinic_id:
+                    user_fields = {
+                        'Email': user_email,
+                        'Clinic ID': user_clinic_id,
+                        'Clinic Name': clinic_options.get(user_clinic_id, user_clinic_id),
+                        'Role': user_role,
+                        'Access Level': user_access,
+                        'Status': user_status,
+                        'Created Date': datetime.now().strftime('%Y-%m-%d')
+                    }
+                    
+                    if create_airtable_record("Users", user_fields):
+                        st.success(f"✅ User '{user_email}' created successfully!")
+                        st.rerun()
+                    else:
+                        st.error("❌ Failed to create user. Please try again.")
+                else:
+                    st.error("⚠️ Please fill in all required fields.")
+
+def show_system_analytics():
+    """Show system-wide analytics"""
+    st.subheader("📈 System Analytics")
+    
+    # Get data
+    calls = get_airtable_data("Call Logs")
+    appointments = get_airtable_data("Appointments")
+    
+    # Charts
+    col1, col2 = st.columns(2)
+    
+    with col1:
+        st.markdown("**📞 Call Volume by Clinic**")
+        if calls:
+            clinic_calls = {}
+            for call in calls:
+                clinic_name = call['fields'].get('Clinic Name', 'Unknown')
+                clinic_calls[clinic_name] = clinic_calls.get(clinic_name, 0) + 1
+            
+            fig = px.bar(
+                x=list(clinic_calls.keys()),
+                y=list(clinic_calls.values()),
+                title="Total Calls by Clinic"
+            )
+            st.plotly_chart(fig, use_container_width=True)
+    
+    with col2:
+        st.markdown("**📅 Appointments by Clinic**")
+        if appointments:
+            clinic_appointments = {}
+            for appointment in appointments:
+                clinic_name = appointment['fields'].get('Clinic Name', 'Unknown')
+                clinic_appointments[clinic_name] = clinic_appointments.get(clinic_name, 0) + 1
+            
+            fig = px.pie(
+                values=list(clinic_appointments.values()),
+                names=list(clinic_appointments.keys()),
+                title="Appointments Distribution"
+            )
+            st.plotly_chart(fig, use_container_width=True)
+
+def show_dashboard():
+    """Display clinic dashboard"""
+    st.markdown(f"""
+    <div class="dashboard-header">
+        <div class="clinic-name">🏥 {st.session_state.user_clinic_name}</div>
+        <div class="clinic-subtitle">Welcome back, {st.session_state.user_role}</div>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    # Logout button
+    if st.button("🚪 Logout"):
+        st.session_state.authenticated = False
+        st.session_state.page = 'home'
+        st.rerun()
+    
+    # Get metrics for this clinic
+    clinic_filter = f"{{Clinic ID}} = '{st.session_state.user_clinic_id}'"
+    
+    calls = get_airtable_data("Call Logs", clinic_filter)
+    appointments = get_airtable_data("Appointments", clinic_filter)
+    
+    today = datetime.now().strftime('%Y-%m-%d')
+    today_calls = [c for c in calls if c['fields'].get('Call Date', '').startswith(today)]
+    today_appointments = [a for a in appointments if a['fields'].get('Created Date', '').startswith(today)]
+    
+    # Display metrics
+    col1, col2, col3, col4 = st.columns(4)
+    
+    with col1:
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-value">{len(today_calls)}</div>
+            <div class="metric-label">Today's Calls</div>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col2:
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-value">{len(today_appointments)}</div>
+            <div class="metric-label">Appointments Booked</div>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col3:
+        success_rate = (len(today_appointments) / max(len(today_calls), 1)) * 100
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-value">{success_rate:.1f}%</div>
+            <div class="metric-label">Success Rate</div>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col4:
+        transfers = len([c for c in today_calls if c['fields'].get('Transfer Requested', False)])
+        st.markdown(f"""
+        <div class="metric-card">
+            <div class="metric-value">{transfers}</div>
+            <div class="metric-label">Transfers</div>
+        </div>
+        """, unsafe_allow_html=True)
     
     # Recent appointments
     st.subheader("📅 Recent Appointments")
-    appt_filter = f"{{Clinic ID}} = '{st.session_state.user_clinic_id}'"
-    appointments = get_airtable_data("Appointments", appt_filter)
-    
     if appointments:
         appt_data = []
-        for record in appointments[-10:]:  # Last 10 appointments
+        for record in appointments[-10:]:
             fields = record['fields']
             appt_data.append({
                 'Patient': fields.get('Patient Name', 'N/A'),
                 'Type': fields.get('Appointment Type', 'N/A'),
                 'Date': fields.get('Scheduled Date', 'N/A'),
-                'Time': fields.get('Scheduled Time', 'N/A'),
                 'Status': fields.get('Status', 'N/A')
             })
         
@@ -245,304 +828,23 @@ def display_home_dashboard():
     else:
         st.info("No recent appointments found.")
 
-def display_appointments():
-    """Display appointments management page"""
-    st.subheader("📅 Appointment Management")
-    
-    # Fetch appointments for this clinic
-    appt_filter = f"{{Clinic ID}} = '{st.session_state.user_clinic_id}'"
-    appointments = get_airtable_data("Appointments", appt_filter)
-    
-    if not appointments:
-        st.info("No appointments found for your clinic.")
-        return
-    
-    # Create tabs for different views
-    tab1, tab2, tab3 = st.tabs(["📋 Today's Schedule", "📊 This Week", "📈 Monthly Stats"])
-    
-    with tab1:
-        # Today's appointments
-        today = datetime.now().strftime('%Y-%m-%d')
-        todays_appts = [
-            record for record in appointments 
-            if record['fields'].get('Scheduled Date') == today
-        ]
-        
-        if todays_appts:
-            appt_data = []
-            for record in todays_appts:
-                fields = record['fields']
-                appt_data.append({
-                    'Time': fields.get('Scheduled Time', 'N/A'),
-                    'Patient': fields.get('Patient Name', 'N/A'),
-                    'Type': fields.get('Appointment Type', 'N/A'),
-                    'Phone': fields.get('Patient Phone', 'N/A'),
-                    'Status': fields.get('Status', 'N/A')
-                })
-            
-            df = pd.DataFrame(appt_data)
-            st.dataframe(df, use_container_width=True, hide_index=True)
-        else:
-            st.info("No appointments scheduled for today.")
-    
-    with tab2:
-        # This week's appointments
-        week_data = []
-        for record in appointments:
-            fields = record['fields']
-            if fields.get('Scheduled Date'):
-                try:
-                    appt_date = datetime.strptime(fields['Scheduled Date'], '%Y-%m-%d').date()
-                    today = datetime.now().date()
-                    days_diff = (appt_date - today).days
-                    
-                    if 0 <= days_diff <= 7:
-                        week_data.append({
-                            'Date': fields.get('Scheduled Date'),
-                            'Time': fields.get('Scheduled Time', 'N/A'),
-                            'Patient': fields.get('Patient Name', 'N/A'),
-                            'Type': fields.get('Appointment Type', 'N/A'),
-                            'Status': fields.get('Status', 'N/A')
-                        })
-                except:
-                    continue
-        
-        if week_data:
-            df = pd.DataFrame(week_data)
-            st.dataframe(df, use_container_width=True, hide_index=True)
-        else:
-            st.info("No appointments scheduled for this week.")
-    
-    with tab3:
-        # Monthly statistics
-        col1, col2 = st.columns(2)
-        
-        with col1:
-            # Appointment types chart
-            type_counts = {}
-            for record in appointments:
-                appt_type = record['fields'].get('Appointment Type', 'Unknown')
-                type_counts[appt_type] = type_counts.get(appt_type, 0) + 1
-            
-            if type_counts:
-                fig = px.pie(
-                    values=list(type_counts.values()),
-                    names=list(type_counts.keys()),
-                    title="Appointment Types Distribution"
-                )
-                st.plotly_chart(fig, use_container_width=True)
-        
-        with col2:
-            # Patient types chart
-            patient_counts = {}
-            for record in appointments:
-                patient_type = record['fields'].get('Patient Type', 'Unknown')
-                patient_counts[patient_type] = patient_counts.get(patient_type, 0) + 1
-            
-            if patient_counts:
-                fig = px.bar(
-                    x=list(patient_counts.keys()),
-                    y=list(patient_counts.values()),
-                    title="New vs Existing Patients"
-                )
-                st.plotly_chart(fig, use_container_width=True)
-
-def display_analytics():
-    """Display call analytics and performance metrics"""
-    st.subheader("📊 Call Analytics & Performance")
-    
-    # Fetch call logs for this clinic
-    call_filter = f"{{Clinic ID}} = '{st.session_state.user_clinic_id}'"
-    calls = get_airtable_data("Call Logs", call_filter)
-    
-    if not calls:
-        st.info("No call data found for your clinic.")
-        return
-    
-    # Create analytics tabs
-    tab1, tab2, tab3 = st.tabs(["📈 Call Volume", "🎯 Outcomes", "⏱️ Performance"])
-    
-    with tab1:
-        # Daily call volume for last 30 days
-        daily_calls = {}
-        for record in calls:
-            call_date = record['fields'].get('Call Date', '')
-            if call_date:
-                try:
-                    date_only = call_date.split('T')[0]  # Get date part only
-                    daily_calls[date_only] = daily_calls.get(date_only, 0) + 1
-                except:
-                    continue
-        
-        if daily_calls:
-            # Sort by date and take last 30 days
-            sorted_dates = sorted(daily_calls.keys())[-30:]
-            volumes = [daily_calls[date] for date in sorted_dates]
-            
-            fig = px.line(
-                x=sorted_dates,
-                y=volumes,
-                title="Daily Call Volume (Last 30 Days)",
-                labels={'x': 'Date', 'y': 'Number of Calls'}
-            )
-            st.plotly_chart(fig, use_container_width=True)
-    
-    with tab2:
-        # Call outcomes analysis
-        col1, col2 = st.columns(2)
-        
-        with col1:
-            # Call purposes
-            purposes = {}
-            for record in calls:
-                purpose = record['fields'].get('Call Purpose', 'Unknown')
-                purposes[purpose] = purposes.get(purpose, 0) + 1
-            
-            if purposes:
-                fig = px.pie(
-                    values=list(purposes.values()),
-                    names=list(purposes.keys()),
-                    title="Call Purposes"
-                )
-                st.plotly_chart(fig, use_container_width=True)
-        
-        with col2:
-            # Call outcomes
-            outcomes = {}
-            for record in calls:
-                outcome = record['fields'].get('Call Outcome', 'Unknown')
-                outcomes[outcome] = outcomes.get(outcome, 0) + 1
-            
-            if outcomes:
-                fig = px.bar(
-                    x=list(outcomes.keys()),
-                    y=list(outcomes.values()),
-                    title="Call Outcomes"
-                )
-                st.plotly_chart(fig, use_container_width=True)
-    
-    with tab3:
-        # Performance metrics
-        col1, col2, col3 = st.columns(3)
-        
-        with col1:
-            total_calls = len(calls)
-            st.metric("Total Calls", total_calls)
-        
-        with col2:
-            transfers = sum(1 for call in calls 
-                          if call['fields'].get('Transfer Requested', False))
-            transfer_rate = (transfers / max(total_calls, 1)) * 100
-            st.metric("Transfer Rate", f"{transfer_rate:.1f}%")
-        
-        with col3:
-            # Average call duration (if available)
-            durations = [call['fields'].get('Call Duration', 0) for call in calls 
-                        if call['fields'].get('Call Duration')]
-            avg_duration = sum(durations) / max(len(durations), 1) if durations else 0
-            st.metric("Avg Duration", f"{avg_duration:.1f}s")
-
-def display_settings():
-    """Display clinic settings and information"""
-    st.subheader("⚙️ Clinic Settings")
-    
-    # Fetch clinic configuration
-    config_filter = f"{{Clinic ID}} = '{st.session_state.user_clinic_id}'"
-    configs = get_airtable_data("Clinic Configurations", config_filter)
-    
-    if configs:
-        config = configs[0]['fields']
-        
-        col1, col2 = st.columns(2)
-        
-        with col1:
-            st.markdown("### 🏥 Clinic Information")
-            st.info(f"""
-            **Clinic Name:** {config.get('Clinic Name', 'N/A')}
-            **Business Hours:** {config.get('Business Hours', 'N/A')}
-            **Address:** {config.get('Address', 'N/A')}
-            **Setup Status:** {config.get('Setup Status', 'N/A')}
-            """)
-        
-        with col2:
-            st.markdown("### 📞 Phone Configuration")
-            st.info(f"""
-            **Main Number:** {config.get('Main Phone Number', 'N/A')}
-            **Internal Number:** {config.get('Internal Phone Number', 'N/A')}
-            **VAPI Number:** {config.get('VAPI Phone Number', 'N/A')}
-            **Monthly Fee:** ${config.get('Monthly Subscription', 500)} CAD
-            """)
-    
-    # User management (Admin only)
-    if st.session_state.user_role == 'Admin':
-        st.markdown("### 👥 User Management")
-        
-        # Fetch users for this clinic
-        user_filter = f"{{Clinic ID}} = '{st.session_state.user_clinic_id}'"
-        users = get_airtable_data("Users", user_filter)
-        
-        if users:
-            user_data = []
-            for record in users:
-                fields = record['fields']
-                user_data.append({
-                    'Email': fields.get('Email', 'N/A'),
-                    'Role': fields.get('Role', 'N/A'),
-                    'Access Level': fields.get('Access Level', 'N/A'),
-                    'Status': fields.get('Status', 'N/A'),
-                    'Last Login': fields.get('Last Login', 'Never')
-                })
-            
-            df = pd.DataFrame(user_data)
-            st.dataframe(df, use_container_width=True, hide_index=True)
-        else:
-            st.info("No users found for your clinic.")
-
 def main():
     """Main application function"""
-    if not st.session_state.authenticated:
-        login_page()
-        return
-    
-    # Sidebar navigation
-    with st.sidebar:
-        st.markdown(f"### Welcome, {st.session_state.user_role}!")
-        st.markdown(f"**{st.session_state.user_clinic_name}**")
-        
-        # Navigation menu based on role
-        if st.session_state.user_role == 'Admin':
-            page = st.selectbox(
-                "Navigate to:",
-                ["🏠 Home Dashboard", "📅 Appointments", "📊 Analytics", "⚙️ Settings"]
-            )
-        elif st.session_state.user_role == 'Staff':
-            page = st.selectbox(
-                "Navigate to:",
-                ["🏠 Home Dashboard", "📅 Appointments", "📊 Analytics"]
-            )
-        else:  # Viewer
-            page = st.selectbox(
-                "Navigate to:",
-                ["🏠 Home Dashboard"]
-            )
-        
-        st.markdown("---")
-        if st.button("🚪 Logout", use_container_width=True):
-            st.session_state.authenticated = False
-            st.session_state.user_clinic_id = None
-            st.session_state.user_clinic_name = None
-            st.session_state.user_role = None
-            st.rerun()
-    
-    # Display selected page
-    if page == "🏠 Home Dashboard":
-        display_home_dashboard()
-    elif page == "📅 Appointments":
-        display_appointments()
-    elif page == "📊 Analytics":
-        display_analytics()
-    elif page == "⚙️ Settings":
-        display_settings()
+    # Route to appropriate page
+    if st.session_state.page == 'home':
+        show_home_page()
+    elif st.session_state.page == 'login':
+        show_login_page()
+    elif st.session_state.page == 'admin_login':
+        show_admin_login()
+    elif st.session_state.page == 'admin_panel' and st.session_state.authenticated and st.session_state.user_role == 'Super Admin':
+        show_admin_panel()
+    elif st.session_state.page == 'dashboard' and st.session_state.authenticated:
+        show_dashboard()
+    else:
+        # Default to home if invalid state
+        st.session_state.page = 'home'
+        show_home_page()
 
 if __name__ == "__main__":
     main()
